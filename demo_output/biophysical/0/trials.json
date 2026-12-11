@@ -1,0 +1,57 @@
+{
+  "parameters": {
+    "sc_threshold": 0.001,
+    "sc_normalization": "none",
+    "tr": 0.1,
+    "nb_steps": 20000,
+    "batch_size": 5000,
+    "seed": 2026,
+    "g_min": 0.1,
+    "g_max": 5.0,
+    "evaluations": 2,
+    "replicates": 1,
+    "search": "grid",
+    "filter_low": 0.01,
+    "filter_high": 0.1,
+    "discard_frames": 5,
+    "ssim_window": 3,
+    "ssim_sigma": 1.5,
+    "trial_timeout_seconds": 1800
+  },
+  "trials": [
+    {
+      "g": 0.1,
+      "replicates": [
+        {
+          "seed": 2026,
+          "g": 0.1,
+          "replicate": 0,
+          "status": "completed",
+          "loss": 0.9801559544710493,
+          "artifact_directory": "artifacts\\847358d462c74958bf8b6a24458fbc5b\\238fa0f0691b4aefaa35314aa329774c\\1\\biophysical\\0\\g000_rep00",
+          "frames": 190,
+          "duration_ms": 750.0
+        }
+      ],
+      "status": "completed",
+      "mean_loss": 0.9801559544710493
+    },
+    {
+      "g": 5.0,
+      "replicates": [
+        {
+          "seed": 102029,
+          "g": 5.0,
+          "replicate": 0,
+          "status": "completed",
+          "loss": 0.9798029366735158,
+          "artifact_directory": "artifacts\\847358d462c74958bf8b6a24458fbc5b\\238fa0f0691b4aefaa35314aa329774c\\1\\biophysical\\0\\g001_rep00",
+          "frames": 190,
+          "duration_ms": 719.0000000409782
+        }
+      ],
+      "status": "completed",
+      "mean_loss": 0.9798029366735158
+    }
+  ]
+}

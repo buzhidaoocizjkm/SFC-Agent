@@ -1,0 +1,43 @@
+{
+  "scope": "Uploaded Windows project: unchanged source/data plus documentation; Linux synthetic verification copy only",
+  "retained_original_files_verified": 25945,
+  "modified_original_files": 0,
+  "deleted_code_files": 0,
+  "owned_python_cpp_matlab_files_verified": 166,
+  "runtime_files_including_token_verified": 245,
+  "environment_files_preserved": 25034,
+  "original_database_copies": [
+    {
+      "database": "checkpoints.sqlite3",
+      "integrity_check": "ok"
+    },
+    {
+      "database": "sfc.sqlite3",
+      "integrity_check": "ok"
+    }
+  ],
+  "regression_tests": 256,
+  "regression_failures": 0,
+  "regression_errors": 0,
+  "regression_skipped": 0,
+  "offline_case_pass_rate": 1.0,
+  "HTTP_Worker_AppTest": {
+    "subjects": 12,
+    "models": 2,
+    "result_rows": 24,
+    "UI_exceptions": 0,
+    "knowledge_into_Agent": true,
+    "page_cleanup": true,
+    "project_management": true
+  },
+  "generated_directory_readmes": 66,
+  "root_navigation_readme_added": true,
+  "source_index": true,
+  "real_LLM_called": false,
+  "real_browser_pixel_test": false,
+  "uploaded_Windows_DLL_executed": false,
+  "uploaded_Windows_environments_executed": false,
+  "uploaded_live_database_modified": false,
+  "uploaded_native_build_modified": false,
+  "owned_directory_readme_coverage_complete": true
+}
