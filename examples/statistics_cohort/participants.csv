@@ -1,0 +1,13 @@
+subject_id,group,age,BIS
+synthetic_00,A,20,30
+synthetic_01,A,21,32
+synthetic_02,A,22,34
+synthetic_03,A,23,36
+synthetic_04,A,24,38
+synthetic_05,A,25,40
+synthetic_06,B,26,42
+synthetic_07,B,27,44
+synthetic_08,B,28,46
+synthetic_09,B,29,48
+synthetic_10,B,30,50
+synthetic_11,B,31,52

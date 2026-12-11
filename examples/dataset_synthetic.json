@@ -1,0 +1,91 @@
+{
+  "name": "synthetic_four_nodes",
+  "fc_representation": "pearson_r",
+  "atlas": [
+    {
+      "roi_id": "r1",
+      "network_id": "A"
+    },
+    {
+      "roi_id": "r2",
+      "network_id": "A"
+    },
+    {
+      "roi_id": "r3",
+      "network_id": "B"
+    },
+    {
+      "roi_id": "r4",
+      "network_id": "B"
+    }
+  ],
+  "records": [
+    {
+      "subject_id": "synthetic_01",
+      "sc": [
+        [
+          0,
+          1,
+          2,
+          4
+        ],
+        [
+          1,
+          0,
+          3,
+          2
+        ],
+        [
+          2,
+          3,
+          0,
+          1
+        ],
+        [
+          4,
+          2,
+          1,
+          0
+        ]
+      ],
+      "fc": [
+        [
+          0,
+          0.1,
+          0.4,
+          -0.2
+        ],
+        [
+          0.1,
+          0,
+          0.2,
+          0.8
+        ],
+        [
+          0.4,
+          0.2,
+          0,
+          0.3
+        ],
+        [
+          -0.2,
+          0.8,
+          0.3,
+          0
+        ]
+      ],
+      "sc_roi_ids": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ],
+      "fc_roi_ids": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ]
+    }
+  ]
+}

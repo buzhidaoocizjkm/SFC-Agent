@@ -1,0 +1,212 @@
+import os
+import re
+import glob
+import numpy as np
+from scipy.stats import pearsonr
+from scipy.stats import spearmanr
+
+# =========================
+# 配置
+# =========================
+SC_DIR = r"H:\EZ\all_7TNetwork\SC_Q3"
+FC_DIR = r"H:\EZ\all_7TNetwork\FC_Q3"
+OUT_DIR = r"H:\EZ\all_7TNetwork\统计SFC_Q3"
+os.makedirs(OUT_DIR, exist_ok=True)
+
+ROI_NUMBER = 400
+FC_TYPE = "corr"   # 或 "prec"
+
+# （示例）246 → 8 网络的映射表（请替换为你实际的映射表）
+# network_labels[i] = 该 ROI 属于哪个网络（0–7）
+# 例如：0=Visual, 1=Somatomotor, ..., 7=Subcortical
+#network_labels = np.loadtxt("ROI_to_8networks.txt", dtype=int)
+
+
+import numpy as np
+
+# 新命名规则：sub_010.txt → 提取 010
+# =========================
+def extract_subject_id(path, file_type):
+    """
+    支持：
+    sub-c263-SC.txt
+    sub-c263-FC-rt-242.txt
+    sub_010.txt
+    """
+    name = os.path.basename(path)
+
+    # 当前命名方式
+    pattern = rf"^sub[-_]([A-Za-z0-9]+)[-_]{file_type}(?:[-_].*)?\.txt$"
+    m = re.match(pattern, name, flags=re.IGNORECASE)
+
+    if m:
+        return m.group(1).lower()
+
+    # 兼容旧命名：sub_010.txt
+    m = re.match(
+        r"^sub[-_]([A-Za-z0-9]+)\.txt$",
+        name,
+        flags=re.IGNORECASE
+    )
+
+    return m.group(1).lower() if m else None
+
+
+def extract_id_from_sc(path):
+    return extract_subject_id(path, "SC")
+
+
+def extract_id_from_fc(path):
+    return extract_subject_id(path, "FC")
+
+def preprocess_sc_fc(sc, fc, sc_thresh=0.001):
+    """
+    对 SC 和 FC 矩阵进行预处理（仿 MATLAB 逻辑）
+
+    参数
+    ----
+    sc : ndarray, shape = (n_roi, n_roi)
+        结构连接矩阵
+    fc : ndarray, shape = (n_roi, n_roi)
+        功能连接矩阵
+    sc_thresh : float
+        SC 的最小阈值（默认 0.001）
+
+    返回
+    ----
+    sc_p, fc_p : ndarray
+        预处理后的 SC 和 FC 矩阵
+    """
+    sc = sc.copy()
+    fc = fc.copy()
+
+    # 对角线置零
+    np.fill_diagonal(sc, 0)
+    np.fill_diagonal(fc, 0)
+
+    # FC 负值置零
+    fc[fc < 0] = 0
+
+    # SC 对称化
+    sc = (sc + sc.T) / 2.0
+
+    # SC 阈值化
+    #sc[sc < sc_thresh] = 0
+
+    return sc, fc
+
+
+# =========================
+# 工具函数
+# =========================
+
+
+def compute_coupling_for_subject(sc_mat, fc_mat, fc_type="corr"):
+    n_roi = sc_mat.shape[0]
+    coupling = np.full(n_roi, np.nan)
+    for i in range(n_roi):
+        sc_row = np.delete(sc_mat[i], i)
+        fc_row = np.delete(fc_mat[i], i)
+        if np.count_nonzero(sc_row) == 0 or np.count_nonzero(fc_row) == 0:
+            continue
+        if fc_type == "corr":
+            #r, _ = pearsonr(sc_row, fc_row)
+            r, _ = spearmanr(sc_row, fc_row)
+        elif fc_type == "prec":
+            r, _ = pearsonr(sc_row, -fc_row)
+        coupling[i] = r
+        #coupling[i] = np.abs(r)  # 取耦合值的绝对值
+    return coupling
+
+# =========================
+# 收集 txt 文件（修改这里）
+# =========================
+sc_files = glob.glob(os.path.join(SC_DIR, "*.txt"))
+fc_files = glob.glob(os.path.join(FC_DIR, "*.txt"))
+
+sc_index = {
+    extract_id_from_sc(p): p
+    for p in sc_files
+    if extract_id_from_sc(p) is not None
+}
+
+fc_index = {
+    extract_id_from_fc(p): p
+    for p in fc_files
+    if extract_id_from_fc(p) is not None
+}
+
+common_ids = sorted(set(sc_index.keys()) & set(fc_index.keys()))
+
+
+# =========================
+# 主循环
+# =========================
+all_coupling = []
+log_file = open(os.path.join(OUT_DIR, "matched_files_log.txt"), "w")
+
+for sid in common_ids:
+    sc_path, fc_path = sc_index[sid], fc_index[sid]
+
+    # ★★★ 新增打印输出 ★★★
+    print(f"处理被试 {sid}: SC={os.path.basename(sc_path)} | FC={os.path.basename(fc_path)}")
+
+    sc = np.loadtxt(sc_path)
+    fc = np.loadtxt(fc_path)
+
+    # === 预处理 ===
+    sc, fc = preprocess_sc_fc(sc, fc, sc_thresh=0.001)
+
+    coupling = compute_coupling_for_subject(sc, fc, fc_type=FC_TYPE)
+    all_coupling.append(coupling)
+
+    # 保存单被试 ROI 向量
+    np.savetxt(os.path.join(OUT_DIR, f"sub_{sid}_coupling_{FC_TYPE}.txt"),
+               coupling, fmt="%.6f", delimiter=",")
+
+    # 输出匹配日志
+    log_file.write(
+        f"Subject {sid}:\n"
+        f"  SC={sc_path}\n"
+        f"  FC={fc_path}\n\n"
+    )
+
+log_file.close()
+
+all_coupling = np.array(all_coupling)  # (n_sub, ROI)
+
+# Fisher z → 平均 → 反变换
+eps = np.finfo(float).eps
+
+safe_coupling = np.clip(
+    all_coupling,
+    -1 + eps,
+    1 - eps
+)
+
+z = np.arctanh(safe_coupling)
+mean_coupling = np.tanh(np.nanmean(z, axis=0))
+
+
+np.savetxt(
+    os.path.join(
+        OUT_DIR,
+        f"sub-{sid}_coupling_{FC_TYPE}.txt"
+    ),
+    coupling,
+    fmt="%.6f",
+    delimiter=","
+)
+
+# =========================
+# ROI → 8 网络的聚合
+# =========================
+#group_network_coupling = np.zeros(8)
+#for net in range(8):
+    #roi_idx = np.where(network_labels == net)[0]
+    #group_network_coupling[net] = np.nanmean(mean_coupling[roi_idx])
+
+#np.savetxt(os.path.join(OUT_DIR, f"group_mean_coupling_8net_{FC_TYPE}.txt"),
+           #group_network_coupling, fmt="%.6f", delimiter=",")
+
+print("处理完成！日志和结果已保存。")

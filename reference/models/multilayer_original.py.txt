@@ -1,0 +1,507 @@
+# -*- coding: utf-8 -*-
+"""
+Created on Tue Feb 20 22:26:48 2024
+
+@author: 花花
+"""
+import os
+import sys
+import re
+import glob
+# 移除 tkinter 和 PIL.Image/ImageTk 的导入
+# import tkinter as tk
+# from tkinter import ttk
+# from PIL import Image, ImageTk,ImageDraw
+from PyQt5.QtWidgets import QApplication, QWidget, QPushButton, QVBoxLayout, QDialog, QFileDialog, QGridLayout, \
+    QLineEdit, QHBoxLayout, QLabel
+from PyQt5.QtGui import QPixmap
+from PyQt5.QtCore import Qt
+from PyQt5.QtGui import QFont
+import matplotlib.pyplot as plt
+import numpy as np
+
+
+def main_program():
+    # 模拟一些主程序逻辑
+
+    # 将 PyQt5 的启动逻辑放在 main_program 外部，只在 if __name__ == '__main__': 中执行一次
+    pass  # main_program 现在只作为函数容器
+
+
+def browse_file(line_edit):
+    # 此函数用于选择单个文件
+    file_dialog = QFileDialog()
+    # 强制在 Windows 上使用 OpenFileName
+    file_path, _ = file_dialog.getOpenFileName(line_edit.parent(), "选择文件", "", "All Files (*.*)")
+    line_edit.setText(file_path)
+
+
+def browse_output_folder(line_edit):
+    # 此函数用于选择输出文件夹
+    folder_dialog = QFileDialog()
+    folder_path = folder_dialog.getExistingDirectory(line_edit.parent(), "选择输出文件夹")
+    line_edit.setText(folder_path)
+
+
+class ResultWindow(QWidget):
+    def __init__(self, image_path):
+        super().__init__()
+
+        self.init_ui(image_path)
+
+    def init_ui(self, image_path):
+        # Set the window title
+        self.setWindowTitle('Result Window')
+
+        # Create QLabel to display the image
+        result_label = QLabel(self)
+        pixmap = QPixmap(image_path)
+        result_label.setPixmap(pixmap)
+
+        # Create layout
+        vbox = QVBoxLayout()
+        vbox.addWidget(result_label, alignment=Qt.AlignCenter)
+
+        # Set the window's layout
+        self.setLayout(vbox)
+
+        # Set the window size
+        self.setGeometry(300, 300, pixmap.width(), pixmap.height())
+
+
+class ResultPopup(QDialog):
+    def __init__(self, result_text):
+        super().__init__()
+
+        self.init_ui(result_text)
+
+    def init_ui(self, result_text):
+        self.setWindowTitle('Computational Results')
+
+        result_label = QLabel(result_text, self)
+
+        vbox = QVBoxLayout()
+        vbox.addWidget(result_label)
+
+        self.setLayout(vbox)
+
+
+class MyWindow(QWidget):
+    def __init__(self):
+        super().__init__()
+
+        self.init_ui()
+
+    def init_ui(self):
+        # Set the window title
+        self.setWindowTitle('C-BSF V1.0')
+
+        # Create a QLabel to hold the background image
+        background_label = QLabel(self)
+        # 注意：这里需要确保 "a.png" 存在于执行路径中，否则背景图会缺失
+        pixmap = QPixmap("a.png")  # Set the background image path
+        background_label.setPixmap(pixmap)
+        background_label.setGeometry(0, 0, pixmap.width(), pixmap.height())
+
+        # Create widgets
+        title_label = QLabel('Brain Structure and Function Coupling \n Analysis and Visualization Platform', self)
+        title_label.setStyleSheet("font-size: 32px; font-weight: bold; color: #333;")
+        title_label.setAlignment(Qt.AlignTop | Qt.AlignHCenter)  # Align the title to the top-center
+
+        btn_run_program = QPushButton('Run', self)
+        btn_run_program.clicked.connect(lambda: run_program(line_edit1, line_edit2, line_edit3, line_edit4))
+        btn_run_program.setStyleSheet("font-size: 14px;")
+        btn_run_program.setMaximumWidth(150)  # Set maximum width for the button
+
+        font = QFont()
+        font.setPointSize(12)
+
+        line_edit1 = QLineEdit(self)
+        line_edit1_label = QLabel('Structural Network:', self)
+        line_edit1_label.setFont(font)
+        line_edit1.setPlaceholderText('Select File 1')
+        line_edit1.setStyleSheet("font-size: 12px; padding: 5px;")
+        line_edit1.setMaximumWidth(280)
+
+        line_edit2 = QLineEdit(self)
+        line_edit2_label = QLabel('Functional Network:', self)
+        line_edit2_label.setFont(font)
+        line_edit2.setPlaceholderText('Select File 2')
+        line_edit2.setStyleSheet("font-size: 12px; padding: 5px;")
+        line_edit2.setMaximumWidth(280)
+
+        line_edit4 = QLineEdit(self)
+        line_edit4_label = QLabel('Subject_ID:', self)
+        line_edit4_label.setFont(font)
+        line_edit4.setPlaceholderText('Subject_ID list file')
+        line_edit4.setStyleSheet("font-size: 12px; padding: 5px;")
+        line_edit4.setMaximumWidth(269)
+
+        text_in_between_label = QLabel('', self)
+        text_in_between_label.setStyleSheet("font-size: 12px; padding: 5px;")
+
+        line_edit3 = QLineEdit(self)
+        line_edit3_label = QLabel('Output File:', self)
+        line_edit3_label.setFont(font)
+        line_edit3.setPlaceholderText('Select Output Folder')
+        line_edit3.setStyleSheet("font-size: 12px; padding: 5px;")
+        line_edit3.setMaximumWidth(280)
+
+        btn_browse1 = QPushButton('Browse', self)
+        # ✅ 修改：Structural Network 改为选择文件夹
+        btn_browse1.clicked.connect(lambda: browse_output_folder(line_edit1))
+        btn_browse1.setStyleSheet("font-size: 12px;")
+        btn_browse1.setMaximumWidth(80)
+
+        btn_browse2 = QPushButton('Browse', self)
+        # ✅ 修改：Functional Network 改为选择文件夹
+        btn_browse2.clicked.connect(lambda: browse_output_folder(line_edit2))
+        btn_browse2.setStyleSheet("font-size: 12px;")
+        btn_browse2.setMaximumWidth(80)
+
+        btn_browse4 = QPushButton('Browse', self)
+        # Subject_ID 是文件，保持 browse_file
+        btn_browse4.clicked.connect(lambda: browse_file(line_edit4))
+        btn_browse4.setStyleSheet("font-size: 12px;")
+        btn_browse4.setMaximumWidth(80)
+
+        btn_browse_output = QPushButton('Browse', self)
+        # Output File 是文件夹，保持 browse_output_folder
+        btn_browse_output.clicked.connect(lambda: browse_output_folder(line_edit3))
+        btn_browse_output.setStyleSheet("font-size: 12px;")
+        btn_browse_output.setMaximumWidth(80)
+        # Create layout
+
+        vbox = QVBoxLayout()
+        vbox.addWidget(title_label)  # Add the title without the stretchable space
+        # vbox.addStretch()
+        vbox.addSpacing(100)
+
+        hbox1 = QHBoxLayout()
+        hbox1.addStretch()
+        hbox1.addWidget(line_edit1_label)
+        hbox1.addWidget(line_edit1)
+        hbox1.addWidget(btn_browse1, alignment=Qt.AlignRight)
+        vbox.addLayout(hbox1)
+
+        hbox2 = QHBoxLayout()
+        hbox2.addStretch()
+        hbox2.addWidget(line_edit2_label)
+        hbox2.addWidget(line_edit2)
+        hbox2.addWidget(btn_browse2, alignment=Qt.AlignRight)
+        vbox.addLayout(hbox2)
+
+        hbox4 = QHBoxLayout()
+        hbox4.addStretch()
+        hbox4.addWidget(line_edit4_label)
+        hbox4.addWidget(line_edit4)
+        hbox4.addWidget(btn_browse4, alignment=Qt.AlignRight)
+        vbox.addLayout(hbox4)
+
+        hbox3 = QHBoxLayout()
+        vbox.addSpacing(150)
+        hbox3.addStretch()
+        hbox3.addWidget(line_edit3_label)
+        hbox3.addWidget(line_edit3)
+        hbox3.addWidget(btn_browse_output, alignment=Qt.AlignRight)
+        vbox.addLayout(hbox3)
+
+        vbox.addWidget(text_in_between_label, alignment=Qt.AlignCenter)
+
+        vbox.addWidget(btn_run_program, alignment=Qt.AlignCenter)  # Center the button
+
+        # Set the window's layout to the background label
+        self.setLayout(vbox)
+        # Set the window size and show it
+        self.setGeometry(600, 600, 800, 550)
+        self.show()
+
+def normalize_subject_id(text):
+    """
+    将以下形式统一转换为 c263：
+    c263
+    sub-c263
+    sub-c263-SC.txt
+    sub-c263-FC-rt-242.txt
+    """
+    sid = text.strip()
+
+    # 删除开头的 sub- 或 sub_
+    sid = re.sub(r'^sub[-_]', '', sid, flags=re.IGNORECASE)
+
+    # 删除后面的 SC/FC及扩展名
+    sid = re.sub(
+        r'[-_](SC|FC)(?:[-_].*)?\.txt$',
+        '',
+        sid,
+        flags=re.IGNORECASE
+    )
+    # 兼容编号清单中写成 sub-a001.txt 的情况
+    sid = re.sub(r'\.txt$', '', sid, flags=re.IGNORECASE)
+
+    return sid.lower()
+
+
+def find_subject_file(folder, subject_id, file_type):
+    """
+    根据被试ID分别寻找SC或FC文件。
+    例如：
+    c263 + SC → sub-c263-SC.txt
+    c263 + FC → sub-c263-FC-rt-242.txt
+    """
+    patterns = [
+        os.path.join(folder, f"sub-{subject_id}.txt"),
+        os.path.join(folder, f"sub_{subject_id}.txt"),
+        os.path.join(folder, f"{subject_id}.txt"),
+
+        # 兼容原来的命名格式
+        os.path.join(folder, f"sub-{subject_id}-{file_type}*.txt"),
+        os.path.join(folder, f"sub_{subject_id}_{file_type}*.txt"),
+    ]
+
+    matched_files = []
+
+    for pattern in patterns:
+        matched_files.extend(glob.glob(pattern))
+
+    matched_files = sorted(set(matched_files))
+
+    if len(matched_files) == 0:
+        print(
+            f"Warning: 未找到被试 {subject_id} 的 "
+            f"{file_type} 文件。"
+        )
+        return None
+
+    if len(matched_files) > 1:
+        print(
+            f"Warning: 被试 {subject_id} 找到多个 "
+            f"{file_type} 文件："
+        )
+        for file in matched_files:
+            print(f"  {file}")
+        return None
+
+    return matched_files[0]
+
+def run_program(line_edit1, line_edit2, line_edit3, line_edit4):
+    # 使用 os.path.normpath 规范化路径，比 replace('/', '\\') 更好
+    Func_path = os.path.normpath(line_edit2.text())
+    Dti_FA_path = os.path.normpath(line_edit1.text())
+    Subject_id_path = os.path.normpath(line_edit4.text())
+    base_output_path = os.path.normpath(line_edit3.text())
+
+    # 使用 os.path.join 规范化输出路径
+    Outpath_Node = os.path.join(base_output_path, 'Node_topological_overlap_coefficient')
+    Outpath_Network = os.path.join(base_output_path, 'Network_topological_overlap_coefficient')
+
+    # 确保输出目录存在
+    os.makedirs(Outpath_Node, exist_ok=True)
+    os.makedirs(Outpath_Network, exist_ok=True)
+
+    # 关键修正：使用 with open() 确保文件关闭
+    subject_ids = []
+
+    try:
+        # utf-8-sig可以自动处理TXT开头可能存在的BOM字符
+        with open(
+                Subject_id_path,
+                'r',
+                encoding='utf-8-sig'
+        ) as Subject_id_file:
+
+            for line in Subject_id_file:
+                if line.strip():
+                    sid = normalize_subject_id(line)
+
+                    if sid and sid not in subject_ids:
+                        subject_ids.append(sid)
+
+    except FileNotFoundError:
+        print(f"Error: Subject ID file not found at {Subject_id_path}")
+        return
+
+    except Exception as e:
+        print(f"Error reading Subject ID file: {e}")
+        return
+
+    if len(subject_ids) == 0:
+        print("Error: Subject ID文件中没有有效的被试编号。")
+        return
+
+    print(f"共读取到 {len(subject_ids)} 个被试ID：")
+    print(subject_ids)
+
+    # try:
+    #     # 使用 os.path.join 拼接第一个 subject ID 的路径来加载 size
+    #     size = np.loadtxt(os.path.join(Func_path, lines[1].rstrip()))
+    # except Exception as e:
+    #     print(f"Error loading size matrix from the second subject ID file: {e}")
+    #     return
+
+    Network_topological_overlap_coefficient = []
+    ALLsub_topological_overlap_coefficient = []
+
+    for subject_id in subject_ids:
+
+        # 分别寻找FC和SC文件
+        path_func = find_subject_file(
+            Func_path,
+            subject_id,
+            "FC"
+        )
+
+        path_dti = find_subject_file(
+            Dti_FA_path,
+            subject_id,
+            "SC"
+        )
+
+        # SC或FC任何一个缺失，都跳过当前被试
+        if path_func is None or path_dti is None:
+            print(f"跳过被试：{subject_id}")
+            continue
+
+        print(f"\n正在处理被试：{subject_id}")
+        print(f"FC文件：{os.path.basename(path_func)}")
+        print(f"SC文件：{os.path.basename(path_dti)}")
+
+        try:
+            Func_network = np.loadtxt(path_func)
+            Dti_network = np.loadtxt(path_dti)
+
+        except Exception as e:
+            print(
+                f"Error loading network data for "
+                f"subject {subject_id}: {e}"
+            )
+            continue
+
+        Func_network[Func_network > 0] = 1
+        Dti_network[Dti_network > 0] = 1
+        # 将相关系数矩阵通过阈值处理形成脑网络，此时的网络为加权网络
+        Node_topological_overlap_coefficient = []
+
+        # 确保网络矩阵是方阵且大小一致
+        if (
+                Func_network.ndim != 2
+                or Dti_network.ndim != 2
+                or Func_network.shape[0] != Func_network.shape[1]
+                or Dti_network.shape[0] != Dti_network.shape[1]
+                or Func_network.shape != Dti_network.shape
+        ):
+            print(
+                f"Warning: 被试 {subject_id} 的SC和FC矩阵"
+                f"维度不一致：FC={Func_network.shape}，"
+                f"SC={Dti_network.shape}。跳过。"
+            )
+            continue
+
+        n_regions = Func_network.shape[0]
+
+        for i in range(n_regions):
+
+            # 计算 Node_topological_overlap_coefficient
+
+            # 统计非零元素（即边）的数量
+            func_degree = np.sum(Func_network[i, :] != 0.0)
+            dti_degree = np.sum(Dti_network[i, :] != 0.0)
+
+            if func_degree != 0 and dti_degree != 0:
+                fenmu = np.sqrt(func_degree * dti_degree)
+            else:
+                # 避免除以零，将分母设为一个大数，结果趋近于零
+                fenmu = 1e12
+
+                # 计算分子：两个网络中同时存在边的数量 (Func_network[i,j] == 1.0 and Dti_network[i,j] == 1.0)
+            # 因为矩阵已经二值化为 0 或 1，可以直接计算点乘的和
+            fenzi = np.sum(Func_network[i, :] * Dti_network[i, :])
+
+            Node_topological_overlap_coefficient_ = fenzi / fenmu
+            Node_topological_overlap_coefficient.append(Node_topological_overlap_coefficient_)
+
+        output_filename = f"{subject_id}.txt"
+
+        np.savetxt(
+            os.path.join(Outpath_Node, output_filename),
+            Node_topological_overlap_coefficient,
+            fmt="%.8f"
+        )
+        print(f"{subject_id}_Node_Finish：已保存为 {output_filename}")
+
+        # 计算网络总拓扑重叠系数 (平均值)
+        Network_topological_overlap_coefficient_ = np.sum(Node_topological_overlap_coefficient)
+        # 假设 246 是脑区/节点数量
+        Network_topological_overlap_coefficient.append(
+            np.mean(Node_topological_overlap_coefficient)
+        )
+
+        ALLsub_topological_overlap_coefficient.append(Node_topological_overlap_coefficient)
+    if not ALLsub_topological_overlap_coefficient:
+        print("没有成功处理任何被试，请检查前面的文件匹配提示。")
+        return
+    # 将列表转换为 NumPy 数组，以确保维度一致性，避免保存错误
+    ALLsub_topological_overlap_coefficient_array = np.array(ALLsub_topological_overlap_coefficient)
+
+    # 保存结果
+    np.savetxt(os.path.join(Outpath_Network, 'All_SUB_Node_topological_overlap_coefficient.txt'),
+               ALLsub_topological_overlap_coefficient_array)
+    np.savetxt(os.path.join(Outpath_Network, 'AVG_All_BRAIN_Network_topological_overlap_coefficient.txt'),
+               Network_topological_overlap_coefficient)
+
+    # 绘制矩阵图
+    path_matrix = os.path.join(Outpath_Network, 'All_SUB_Node_topological_overlap_coefficient.txt')
+
+    try:
+        matrix_data = np.loadtxt(path_matrix)
+        plt.figure()
+        plt.imshow(matrix_data, cmap='viridis', interpolation='nearest')
+        plt.title('Node Topological Overlap Coefficient Across Subjects')
+        plt.xlabel('Brain Region Index')
+        plt.ylabel('Subject Index')
+        # 添加颜色条
+        plt.colorbar(label='Overlap Coefficient')
+        # 显示图形
+        plt.show()
+    except Exception as e:
+        print(f"Error drawing matrix plot: {e}")
+
+    print('All_Finish')
+
+    # 再次读取文件（虽然没有必要，但在原始代码中存在，姑且保留，但应该使用 lines 变量）
+    # 这里直接使用 lines 列表，避免重复打开文件
+
+    # Simulating a result string
+    result_text = "All samples were calculated successfully! Results saved to:\n" + base_output_path
+
+    # Display the result in a popup window
+    result_popup = ResultPopup(result_text)
+    result_popup.exec_()
+
+    # 假设 result_image_path 是绘制的图表保存的路径
+    # 如果您希望显示 plt.imshow() 的结果，则不需要这里。
+    # 如果您希望展示其他固定图片，确保该图片存在。
+    result_image_path = "result_image.jpg"
+
+    # 检查图片是否存在再显示
+    if os.path.exists(result_image_path):
+        # Display the result image in a new window
+        result_window = ResultWindow(result_image_path)
+        result_window.show()
+
+
+# 原始代码中的 Tkinter 启动逻辑已被删除。
+# 将 PyQt5 的启动逻辑放在 if __name__ == '__main__': 块中。
+
+if __name__ == '__main__':
+
+    print("Main program is running!")
+
+    # 运行 PyQt5 主循环，阻塞程序直到 MyWindow 关闭
+    try:
+        app = QApplication(sys.argv)
+        # 注意：这里我们直接创建 MyWindow 实例，不再调用 main_program() 函数
+        window = MyWindow()
+        sys.exit(app.exec_())
+    except Exception as e:
+        print(f"An error occurred during PyQt5 execution: {e}")

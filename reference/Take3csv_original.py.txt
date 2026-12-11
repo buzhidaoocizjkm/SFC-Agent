@@ -1,0 +1,118 @@
+# -*- coding: utf-8 -*-
+import os
+from pathlib import Path
+import numpy as np
+import pandas as pd
+import scipy.io as sio
+
+
+# ========== 参数 ==========
+#INPUT_DIR = Path(r"C:\Users\Suat\Desktop\结构功能耦合全部代码整理\多层脑网络模型\更改后多层脑网络代码\BSF_Output\Node_MSF_Coupling2")
+INPUT_DIR = Path(r"H:\EZ\all_7TNetwork\统计SFC_Q3")
+OUT_WHOLE = INPUT_DIR / "统whole_brain_mean.csv"
+OUT_SUBNET = INPUT_DIR / "统subnetwork_mean.csv"
+OUT_NODE = INPUT_DIR / "统node_level.csv"
+
+# ========== 子网络索引（零基）==========
+networks = {
+    "visual": np.concatenate([np.arange(1, 32), np.arange(201, 231)]) - 1,
+    "somatomotor": np.concatenate([np.arange(32, 69), np.arange(231, 271)]) - 1,
+    "dorsal_attention": np.concatenate([np.arange(69, 92), np.arange(271, 294)]) - 1,
+    "salience_ventral_attention": np.concatenate([np.arange(92, 114), np.arange(294, 319)]) - 1,
+    "limbic": np.concatenate([np.arange(114, 127), np.arange(319, 332)]) - 1,
+    "control": np.concatenate([np.arange(127, 149), np.arange(332, 362)]) - 1,
+    "default": np.concatenate([np.arange(149, 201), np.arange(362, 401)]) - 1
+}
+network_names = list(networks.keys())
+network_counts = {k: len(v) for k, v in networks.items()}
+
+# ========== 工具函数 ==========
+def read_fuzzy_vec_txt(txt_path: Path) -> np.ndarray:
+    """从 .txt 文件读取 400 维向量，每行一个数。"""
+    try:
+        if txt_path.suffix.lower() == ".csv":
+            data = pd.read_csv(txt_path, header=None).values.squeeze()
+        else:
+            data = np.loadtxt(txt_path)
+    except Exception as e:
+        raise ValueError(f"读取失败: {txt_path.name} 错误: {e}")
+
+    data = np.asarray(data).squeeze()
+
+    if data.ndim != 1:
+        data = data.ravel()
+
+    if data.shape[0] != 400:
+        raise ValueError(f"{txt_path.name} 的向量维度为 {data.shape}, 应为 400。")
+
+    return data.astype(float)
+
+def safe_mean(x: np.ndarray) -> float:
+    """忽略 NaN 的平均值"""
+    return float(np.nanmean(x))
+
+
+# ========== 主流程 ==========
+def main():
+    # 收集所有 .txt 文件
+    #txt_files = sorted([p for p in INPUT_DIR.glob("*.txt") if p.is_file()])
+    txt_files = sorted([p for p in INPUT_DIR.glob("*.txt")] +
+                        [p for p in INPUT_DIR.glob("*.csv")])
+
+    if not txt_files:
+        raise FileNotFoundError(f"目录中未找到 .txt 文件: {INPUT_DIR}")
+
+    subject_names = [p.stem for p in txt_files]
+
+    # 预分配容器
+    node_matrix = np.full((400, len(txt_files)), np.nan, dtype=float)
+    whole_vec = np.full((1, len(txt_files)), np.nan, dtype=float)
+    subnet_matrix = np.full((len(network_names), len(txt_files)), np.nan, dtype=float)
+
+    # 逐被试读取
+    for j, f in enumerate(txt_files):
+        try:
+            fv = read_fuzzy_vec_txt(f)   # (400,)
+        except Exception as e:
+            print(f"[跳过] {f.name}: {e}")
+            continue
+
+        # 节点层级
+        node_matrix[:, j] = fv
+
+        # 全脑平均
+        whole_vec[0, j] = safe_mean(fv)
+
+        # 子网络平均
+        for i, net in enumerate(network_names):
+            idx = networks[net]
+            subnet_matrix[i, j] = safe_mean(fv[idx])
+
+
+    # ========== 保存 CSV ==========
+    # 1) 全脑平均
+    df_whole = pd.DataFrame(whole_vec, index=["whole_brain_mean"], columns=subject_names)
+    df_whole_T = df_whole.T
+    df_whole_T.index.name = "subject"
+    df_whole_T.to_csv(OUT_WHOLE, encoding="utf-8-sig")
+
+    # 2) 子网络平均
+    df_subnet = pd.DataFrame(subnet_matrix, index=network_names, columns=subject_names)
+    df_subnet.insert(0, "n_nodes", [network_counts[n] for n in network_names])
+    df_subnet_T = df_subnet.T
+    df_subnet_T.index.name = "subject"
+    df_subnet_T.to_csv(OUT_SUBNET, encoding="utf-8-sig")
+
+    # 3) 节点层级
+    df_node = pd.DataFrame(node_matrix, index=np.arange(1, 401), columns=subject_names)
+    df_node.index.name = "node_id"
+    df_node_T = df_node.T
+    df_node_T.index.name = "subject"
+    df_node_T.columns.name = "node_id"
+    df_node_T.to_csv(OUT_NODE, encoding="utf-8-sig")
+
+    print(f"已保存：\n- {OUT_WHOLE}\n- {OUT_SUBNET}\n- {OUT_NODE}")
+
+
+if __name__ == "__main__":
+    main()

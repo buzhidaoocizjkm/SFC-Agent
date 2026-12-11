@@ -1,0 +1,18 @@
+{
+  "1mm": {
+    "filename": "Schaefer2018_400Parcels_7Networks_order_FSLMNI152_1mm.Centroid_RAS.csv",
+    "sha256": "b8ef22849c62d4c198fe61dee327f82e302ca24f7e83c74e49c5f4f100cdd81d",
+    "url": "https://raw.githubusercontent.com/ThomasYeoLab/CBIG/v0.33.1-Schaefer2018_add_centroids/stable_projects/brain_parcellation/Schaefer2018_LocalGlobal/Parcellations/MNI/Centroid_coordinates/Schaefer2018_400Parcels_7Networks_order_FSLMNI152_1mm.Centroid_RAS.csv",
+    "release": "v0.33.1-Schaefer2018_add_centroids",
+    "units": "mm",
+    "space": "FSLMNI152_1mm_RAS"
+  },
+  "2mm": {
+    "filename": "Schaefer2018_400Parcels_7Networks_order_FSLMNI152_2mm.Centroid_RAS.csv",
+    "sha256": "4207656a0c8855a824f8fb92681204a8368e8a9dd964b066501136c60ecd1d21",
+    "url": "https://raw.githubusercontent.com/ThomasYeoLab/CBIG/v0.33.1-Schaefer2018_add_centroids/stable_projects/brain_parcellation/Schaefer2018_LocalGlobal/Parcellations/MNI/Centroid_coordinates/Schaefer2018_400Parcels_7Networks_order_FSLMNI152_2mm.Centroid_RAS.csv",
+    "release": "v0.33.1-Schaefer2018_add_centroids",
+    "units": "mm",
+    "space": "FSLMNI152_2mm_RAS"
+  }
+}

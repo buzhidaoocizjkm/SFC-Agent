@@ -1,0 +1,52 @@
+{
+  "communication": {
+    "sc_threshold": 0.0,
+    "sc_normalization": "none",
+    "n_pcs": 3,
+    "min_feature_coverage": 0.8,
+    "min_complete_pairs": 20,
+    "gammas": [
+      0.25,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "markov_times": [
+      1.0,
+      2.5,
+      5.0,
+      10.0
+    ]
+  },
+  "graph_harmonic": {
+    "sc_threshold": 0.0,
+    "sc_normalization": "none",
+    "low_mode_end": 5,
+    "metric": "low_sqrt_r2"
+  },
+  "multilayer": {
+    "sc_threshold": 0.0,
+    "sc_normalization": "none",
+    "fc_threshold": 0.0,
+    "isolated_node_policy": "missing"
+  },
+  "biophysical": {
+    "sc_threshold": 0.001,
+    "sc_normalization": "none",
+    "tr": 0.1,
+    "nb_steps": 20000,
+    "batch_size": 5000,
+    "seed": 2026,
+    "g_min": 0.1,
+    "g_max": 5.0,
+    "evaluations": 2,
+    "replicates": 1,
+    "search": "grid",
+    "filter_low": 0.01,
+    "filter_high": 0.1,
+    "discard_frames": 5,
+    "ssim_window": 3,
+    "ssim_sigma": 1.5,
+    "trial_timeout_seconds": 1800
+  }
+}
