@@ -1,0 +1,63 @@
+{
+  "scope": "24_node_synthetic_software_acceptance_not_research_data",
+  "status": "completed",
+  "node_models": [
+    {
+      "model_id": "statistical",
+      "metric": "signed_spearman_rho",
+      "global": {
+        "accepted": true,
+        "coverage": 1.0,
+        "missing_reason": null,
+        "n_total_nodes": 24,
+        "n_valid_nodes": 24,
+        "value": 0.02292122219719338
+      }
+    },
+    {
+      "model_id": "communication",
+      "metric": "communication_pca_in_sample_r2",
+      "global": {
+        "accepted": true,
+        "coverage": 1.0,
+        "missing_reason": null,
+        "n_total_nodes": 24,
+        "n_valid_nodes": 24,
+        "value": 0.15184080222789023
+      }
+    },
+    {
+      "model_id": "graph_harmonic",
+      "metric": "harmonic_low_sqrt_r2",
+      "global": {
+        "accepted": true,
+        "coverage": 1.0,
+        "missing_reason": null,
+        "n_total_nodes": 24,
+        "n_valid_nodes": 24,
+        "value": 0.3795782250206119
+      }
+    },
+    {
+      "model_id": "multilayer",
+      "metric": "two_layer_topological_overlap",
+      "global": {
+        "accepted": true,
+        "coverage": 1.0,
+        "missing_reason": null,
+        "n_total_nodes": 24,
+        "n_valid_nodes": 24,
+        "value": 0.5853505314927056
+      }
+    }
+  ],
+  "biophysical": [
+    {
+      "best_g": 0.1,
+      "best_loss": 0.9791027253123845,
+      "valid_candidates": 2
+    }
+  ],
+  "failures": [],
+  "external_llm_calls": 0
+}

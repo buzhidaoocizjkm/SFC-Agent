@@ -1,0 +1,23 @@
+{
+  "scope": "synthetic_HTTP_separate_workers_Streamlit_AppTest",
+  "tabs": 6,
+  "ui_exceptions": 0,
+  "json_widgets": 0,
+  "chat_messages_after_two_offline_turns_and_one_simulated_model_turn": 6,
+  "model_configuration_saved_from_UI": true,
+  "real_SDK_and_LangChain_tool_loop": true,
+  "provider_scope": "local_HTTP_protocol_simulator_not_real_Qwen",
+  "local_simulator_model_calls": 3,
+  "subject_sfc_csv": true,
+  "history_after_rerun": true,
+  "selected_task_context": true,
+  "global_reference": -0.25,
+  "external_llm_calls": 0,
+  "not_verified": [
+    "native_Windows",
+    "browser_OS_folder_picker",
+    "full_228_subject_upload",
+    "external_LLM",
+    "Docker"
+  ]
+}

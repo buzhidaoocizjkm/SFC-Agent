@@ -1,0 +1,20 @@
+{
+  "scope": "one_uploaded_real_pair_API_worker_original_function_reference",
+  "adapter_version": "statistical-0.2.0",
+  "status": "completed",
+  "subject_id": "sub-a005",
+  "whole_brain_sfc": 0.10103284245044764,
+  "valid_nodes": 400,
+  "node_reference_max_error": 0.0,
+  "subject_sfc_rows": 1,
+  "completed_at_present": true,
+  "source_filenames_preserved": true,
+  "raw_SC_unmodified": true,
+  "SC_mean_symmetrized": true,
+  "normalization": "none",
+  "threshold": 0,
+  "full_cohort_verified": false,
+  "roi_identity_verified": false,
+  "conversation_workflow_verified": true,
+  "external_llm_calls": 0
+}

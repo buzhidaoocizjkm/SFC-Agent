@@ -1,0 +1,22 @@
+{
+  "scope": "synthetic_loopback_HTTP_API_with_separate_worker_process_and_Streamlit_AppTest",
+  "api_health": true,
+  "dataset_inspection": true,
+  "separate_worker_processes": 2,
+  "analysis_status": "completed",
+  "global_reference": -0.25,
+  "csv_download": true,
+  "langgraph_answer": true,
+  "recorded_trace_replay": true,
+  "streamlit_authenticated_tabs": 6,
+  "streamlit_exceptions": 0,
+  "external_llm_calls": 0,
+  "not_verified": [
+    "Streamlit_file_uploader_interaction",
+    "real_participant_data",
+    "external_LLM",
+    "MATLAB",
+    "Docker_build",
+    "load_test"
+  ]
+}

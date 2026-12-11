@@ -1,0 +1,25 @@
+{
+  "scope": "real_local_HTTP_Streamlit_AppTest_separate_Workers_local_model_protocol_simulator",
+  "api_version": "0.4.0",
+  "tabs": 6,
+  "ui_exceptions": 0,
+  "json_widgets": 0,
+  "conversation_inspect_preview_plan_confirm_submit_status_results": true,
+  "parameter_change_creates_new_confirmation": true,
+  "confirmation_and_refresh_model_calls": 0,
+  "local_simulator_model_calls": 5,
+  "SDK_planner_tool_call_and_result_tool_cycle": true,
+  "automatic_run_binding": true,
+  "history_restored_after_rerun": true,
+  "global_reference": -0.25,
+  "result_download_buttons": 3,
+  "external_llm_calls": 0,
+  "provider_scope": "local_simulator_NOT_real_Qwen",
+  "not_verified": [
+    "native_Windows",
+    "browser_OS_folder_picker",
+    "full_228_subject_cohort",
+    "real_cloud_model",
+    "production_load"
+  ]
+}

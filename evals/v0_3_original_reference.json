@@ -1,0 +1,26 @@
+{
+  "scope": "uploaded_real_pair_original_statistical_function_and_Take3_native_nanmean_reference_not_clinical_validation",
+  "original_sha256": "d7f50379f5cccc4ecbf20fbcd99d9b342084374b9afaa4f75026f0bf1bf786f7",
+  "original_preprocess": "diagonal_zero; FC_negative_zero; SC_mean_symmetrize; threshold_disabled; no_normalization",
+  "subject_id": "sub-a005",
+  "valid_nodes": 400,
+  "original_global_sfc": 0.10103284245044764,
+  "new_global_sfc": 0.10103284245044764,
+  "original_six_decimal_export_then_Take3_mean": 0.10103285999999999,
+  "node_max_absolute_error": 0.0,
+  "network_mean_errors": {
+    "Vis": 0.0,
+    "SomMot": 0.0,
+    "DorsAttn": 0.0,
+    "SalVentAttn": 0.0,
+    "Limbic": 0.0,
+    "Cont": 0.0,
+    "Default": 0.0
+  },
+  "SC_asymmetry_before": 0.25252523,
+  "SC_asymmetry_after": 0.0,
+  "max_normalization_node_error": 0.0,
+  "old_unsymmetrized_reference": 0.11379437441585455,
+  "roi_identity_independently_verified": false,
+  "normalization_required_by_original_script": false
+}

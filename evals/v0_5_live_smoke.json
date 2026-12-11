@@ -1,0 +1,24 @@
+{
+  "scope": "local_HTTP_Streamlit_AppTest_separate_Workers_protocol_simulator_NOT_real_Qwen",
+  "version": "0.5.0",
+  "pages": 4,
+  "default_page": "chat",
+  "ui_exceptions": 0,
+  "json_widgets": 0,
+  "existing_result_analysis": true,
+  "result_model_calls_per_turn": 1,
+  "connection_probe_calls": 3,
+  "tool_probe_full_loop": true,
+  "plan_edit_confirm_worker_resume": true,
+  "approval_refresh_model_calls": 0,
+  "result_zip_files": 4,
+  "all_pages_rendered": true,
+  "provider_calls": 7,
+  "external_llm_calls": 0,
+  "not_verified": [
+    "real_Qwen_credentials",
+    "native_Windows_folder_picker",
+    "full_228_subject_cohort",
+    "production_load"
+  ]
+}

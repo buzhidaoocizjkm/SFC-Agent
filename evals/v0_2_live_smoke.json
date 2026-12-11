@@ -1,0 +1,18 @@
+{
+  "scope": "synthetic_HTTP_separate_workers_Streamlit_AppTest",
+  "tabs": 6,
+  "ui_exceptions": 0,
+  "json_widgets": 0,
+  "chat_messages_after_two_turns": 4,
+  "history_after_rerun": true,
+  "selected_task_context": true,
+  "global_reference": -0.25,
+  "external_llm_calls": 0,
+  "not_verified": [
+    "native_Windows",
+    "browser_OS_folder_picker",
+    "full_228_subject_upload",
+    "external_LLM",
+    "Docker"
+  ]
+}

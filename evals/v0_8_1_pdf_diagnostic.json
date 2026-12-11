@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "status": "ok",
+  "engine": "pdfium",
+  "engine_version": "5.13.0",
+  "total_pages": 16,
+  "text_pages": 16,
+  "characters": 121945,
+  "non_text_pages": [],
+  "attempts": [
+    {
+      "engine": "pypdf",
+      "status": "error",
+      "duration_ms": 5835.193674000038,
+      "code": "PDF_COMPLEX_CONTENT",
+      "exception_type": "LimitReachedError",
+      "page": 3
+    },
+    {
+      "engine": "pdfium",
+      "status": "ok",
+      "duration_ms": 510.1380099999915
+    }
+  ],
+  "fallback_used": true,
+  "duration_ms": 6345.415960000082,
+  "filename": "通信模型.pdf",
+  "sha256": "504a907da9ecd96a3aaa9b9d8d05d0253561f02eafd783edbf4a7f7ed60c6b76"
+}

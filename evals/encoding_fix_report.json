@@ -1,0 +1,100 @@
+{
+  "scope": "local_synthetic_ASGI_tests_and_offline_rule_router_extractive_rag",
+  "python": "3.12.16",
+  "unit_integration_tests": 69,
+  "unit_failures": 0,
+  "unit_errors": 0,
+  "unit_passed": true,
+  "offline_cases": [
+    {
+      "id": 1,
+      "query": "统计SFC Spearman",
+      "passed": true,
+      "actual_intent": "method",
+      "evidence_hit_at_5": true,
+      "latency_ms": 17.64256100022976,
+      "trace_id": "bb4dd1395f6c4ef98043fbb09f35e19a"
+    },
+    {
+      "id": 2,
+      "query": "图谐波 √R² 输出",
+      "passed": true,
+      "actual_intent": "method",
+      "evidence_hit_at_5": true,
+      "latency_ms": 17.62198900041767,
+      "trace_id": "264a45c0df3e4adca8ad7e27532b17b3"
+    },
+    {
+      "id": 3,
+      "query": "通信 PCA 34",
+      "passed": true,
+      "actual_intent": "method",
+      "evidence_hit_at_5": true,
+      "latency_ms": 15.548774999842863,
+      "trace_id": "7db3c69a07064a34b6af9d88c2cf5faf"
+    },
+    {
+      "id": 4,
+      "query": "NaN Inf 排查",
+      "passed": true,
+      "actual_intent": "method",
+      "evidence_hit_at_5": true,
+      "latency_ms": 16.915370999868173,
+      "trace_id": "db48f0613a31442e98310f2a90b0b359"
+    },
+    {
+      "id": 5,
+      "query": "zxqvnotindocs",
+      "passed": true,
+      "actual_intent": "method",
+      "evidence_hit_at_5": null,
+      "latency_ms": 15.53788799992617,
+      "trace_id": "0a7ad751538f477db854b7a6efb0c829"
+    },
+    {
+      "id": 6,
+      "query": "开始计算全部模型",
+      "passed": true,
+      "actual_intent": "configure",
+      "evidence_hit_at_5": null,
+      "latency_ms": 10.78175199972975,
+      "trace_id": "734316a7d14e4666bc6e43f7b71d87e5"
+    },
+    {
+      "id": 7,
+      "query": "查询结果",
+      "passed": true,
+      "actual_intent": "results",
+      "evidence_hit_at_5": null,
+      "latency_ms": 11.04396699975041,
+      "trace_id": "a180c858c0674b1e93b8e7daa3d565fa"
+    },
+    {
+      "id": 8,
+      "query": "解释失败原因",
+      "passed": true,
+      "actual_intent": "diagnostics",
+      "evidence_hit_at_5": null,
+      "latency_ms": 12.783935000243218,
+      "trace_id": "cfdf865b342e47ce904a02650f6aaf05"
+    }
+  ],
+  "offline_case_pass_rate": 1.0,
+  "evidence_hit_at_5": 1.0,
+  "local_case_latency_p95_ms": 17.63536080029553,
+  "latency_sample_count": 8,
+  "elapsed_seconds": 3.543156597000234,
+  "external_llm_evaluated": false,
+  "external_api_cost": null,
+  "production_task_success_rate": null,
+  "production_p95": null,
+  "production_tool_semantic_accuracy": null,
+  "limitations": [
+    "small_curated_set",
+    "no_real_participant_data",
+    "no_external_LLM_or_embedding_API",
+    "no_MATLAB",
+    "not_distributed_or_load_tested"
+  ],
+  "unittest_output": "test_budget_exhaustion_no_handler_execution (test_project.GatewayTests.test_budget_exhaustion_no_handler_execution) ... ok\ntest_invalid_parameters_are_traced (test_project.GatewayTests.test_invalid_parameters_are_traced) ... ok\ntest_invalid_tool_response_not_success (test_project.GatewayTests.test_invalid_tool_response_not_success) ... ok\ntest_side_effect_timeout_is_unknown_not_retried (test_project.GatewayTests.test_side_effect_timeout_is_unknown_not_retried) ... ok\ntest_transient_reads_retry_at_most_three (test_project.GatewayTests.test_transient_reads_retry_at_most_three) ... ok\ntest_offline_factory_no_network_model (test_project.ModelFactoryTests.test_offline_factory_no_network_model) ... ok\ntest_unknown_model_mode_rejected (test_project.ModelFactoryTests.test_unknown_model_mode_rejected) ... ok\ntest_actual_langchain_tool_loop_with_scripted_model (test_project.ProjectTests.test_actual_langchain_tool_loop_with_scripted_model) ... ok\ntest_analyst_cannot_publish_wiki (test_project.ProjectTests.test_analyst_cannot_publish_wiki) ... ok\ntest_authentication_required (test_project.ProjectTests.test_authentication_required) ... ok\ntest_auto_wiki_draft_is_unpublished (test_project.ProjectTests.test_auto_wiki_draft_is_unpublished) ... ok\ntest_cancel_queued_run (test_project.ProjectTests.test_cancel_queued_run) ... ok\ntest_changed_runtime_requires_new_plan (test_project.ProjectTests.test_changed_runtime_requires_new_plan) ... ok\ntest_chat_cannot_submit_analysis_and_no_evidence_abstains (test_project.ProjectTests.test_chat_cannot_submit_analysis_and_no_evidence_abstains) ... ok\ntest_cross_project_forbidden (test_project.ProjectTests.test_cross_project_forbidden) ... ok\ntest_cross_project_wiki_evidence_cannot_be_used (test_project.ProjectTests.test_cross_project_wiki_evidence_cannot_be_used) ... ok\ntest_deduplicated_alias_key_still_bound_to_payload (test_project.ProjectTests.test_deduplicated_alias_key_still_bound_to_payload) ... ok\ntest_dimension_error_blocks (test_project.ProjectTests.test_dimension_error_blocks) ... ok\ntest_empty_graph_threshold_rejected (test_project.ProjectTests.test_empty_graph_threshold_rejected) ... ok\ntest_external_failure_degrades_to_evidence_and_keeps_unknown_cost (test_project.ProjectTests.test_external_failure_degrades_to_evidence_and_keeps_unknown_cost) ... ok\ntest_failed_analysis_can_explicitly_retry (test_project.ProjectTests.test_failed_analysis_can_explicitly_retry) ... ok\ntest_fisher_z_above_one_allowed (test_project.ProjectTests.test_fisher_z_above_one_allowed) ... ok\ntest_forged_approved_and_user_id_rejected (test_project.ProjectTests.test_forged_approved_and_user_id_rejected) ... ok\ntest_idempotent_submission_and_durable_restart (test_project.ProjectTests.test_idempotent_submission_and_durable_restart) ... ok\ntest_langgraph_chat_checkpoint_and_private_thread (test_project.ProjectTests.test_langgraph_chat_checkpoint_and_private_thread) ... ok\ntest_lease_single_claim_and_recovery (test_project.ProjectTests.test_lease_single_claim_and_recovery) ... ok\ntest_long_valid_chat_is_bounded_for_retrieval (test_project.ProjectTests.test_long_valid_chat_is_bounded_for_retrieval) ... ok\ntest_max_lease_retries_bounded (test_project.ProjectTests.test_max_lease_retries_bounded) ... ok\ntest_metrics_count_real_calls_and_separate_schema_errors (test_project.ProjectTests.test_metrics_count_real_calls_and_separate_schema_errors) ... ok\ntest_model_configuration_error_degrades_without_call (test_project.ProjectTests.test_model_configuration_error_degrades_without_call) ... ok\ntest_model_scientific_policy_not_silently_changed (test_project.ProjectTests.test_model_scientific_policy_not_silently_changed) ... ok\ntest_no_online_semantic_accuracy_fabricated (test_project.ProjectTests.test_no_online_semantic_accuracy_fabricated) ... ok\ntest_nonstandard_json_nan_rejected (test_project.ProjectTests.test_nonstandard_json_nan_rejected) ... ok\ntest_output_qc_catches_wrong_aggregation (test_project.ProjectTests.test_output_qc_catches_wrong_aggregation) ... ok\ntest_parameter_preview_does_not_modify_inputs (test_project.ProjectTests.test_parameter_preview_does_not_modify_inputs) ... ok\ntest_r_above_one_blocked (test_project.ProjectTests.test_r_above_one_blocked) ... ok\ntest_raw_nan_blocks_and_locates (test_project.ProjectTests.test_raw_nan_blocks_and_locates) ... ok\ntest_revoked_token_rejected (test_project.ProjectTests.test_revoked_token_rejected) ... ok\ntest_roi_order_not_inferred_from_shape (test_project.ProjectTests.test_roi_order_not_inferred_from_shape) ... ok\ntest_same_idempotency_key_different_request_conflicts (test_project.ProjectTests.test_same_idempotency_key_different_request_conflicts) ... ok\ntest_same_thread_concurrency_is_rejected (test_project.ProjectTests.test_same_thread_concurrency_is_rejected) ... ok\ntest_status_endpoints_hide_internal_checkpoint (test_project.ProjectTests.test_status_endpoints_hide_internal_checkpoint) ... ok\ntest_tampered_input_refused_after_qc (test_project.ProjectTests.test_tampered_input_refused_after_qc) ... ok\ntest_trace_replay_has_no_side_effect (test_project.ProjectTests.test_trace_replay_has_no_side_effect) ... ok\ntest_unconfirmed_and_wrong_hash_blocked (test_project.ProjectTests.test_unconfirmed_and_wrong_hash_blocked) ... ok\ntest_unknown_tool_and_capabilities (test_project.ProjectTests.test_unknown_tool_and_capabilities) ... ok\ntest_viewer_cannot_upload_or_submit (test_project.ProjectTests.test_viewer_cannot_upload_or_submit) ... ok\ntest_wiki_publish_and_stale_evidence (test_project.ProjectTests.test_wiki_publish_and_stale_evidence) ... ok\ntest_asymmetry_and_directed_declaration (test_qc_original.MatrixInspectionTests.test_asymmetry_and_directed_declaration) ... ok\ntest_complex_and_text_rejected (test_qc_original.MatrixInspectionTests.test_complex_and_text_rejected) ... ok\ntest_empty_structural_graph_is_blocked (test_qc_original.MatrixInspectionTests.test_empty_structural_graph_is_blocked) ... ok\ntest_extreme_finite_values_do_not_make_invalid_json (test_qc_original.MatrixInspectionTests.test_extreme_finite_values_do_not_make_invalid_json) ... ok\ntest_isolated_and_disconnected_sc (test_qc_original.MatrixInspectionTests.test_isolated_and_disconnected_sc) ... ok\ntest_nan_and_inf_location_and_serialization (test_qc_original.MatrixInspectionTests.test_nan_and_inf_location_and_serialization) ... ok\ntest_negative_fc_reported_without_mutation (test_qc_original.MatrixInspectionTests.test_negative_fc_reported_without_mutation) ... ok\ntest_negative_sc_is_blocked (test_qc_original.MatrixInspectionTests.test_negative_sc_is_blocked) ... ok\ntest_pearson_diagonal_one_is_not_an_out_of_range_error (test_qc_original.MatrixInspectionTests.test_pearson_diagonal_one_is_not_an_out_of_range_error) ... ok\ntest_r_and_z_are_not_conflated (test_qc_original.MatrixInspectionTests.test_r_and_z_are_not_conflated) ... ok\ntest_roi_count_mismatch (test_qc_original.MatrixInspectionTests.test_roi_count_mismatch) ... ok\ntest_singleton_and_non_square_rejected (test_qc_original.MatrixInspectionTests.test_singleton_and_non_square_rejected) ... ok\ntest_valid_input_and_no_mutation (test_qc_original.MatrixInspectionTests.test_valid_input_and_no_mutation) ... ok\ntest_bad_matrix_blocks_and_has_complete_location_file (test_qc_original.RunTests.test_bad_matrix_blocks_and_has_complete_location_file) ... ok\ntest_duplicate_record_id_is_not_silently_overwritten (test_qc_original.RunTests.test_duplicate_record_id_is_not_silently_overwritten) ... ok\ntest_end_to_end_reports_logs_readonly_and_negative_preview (test_qc_original.RunTests.test_end_to_end_reports_logs_readonly_and_negative_preview) ... ok\ntest_file_read_failure_is_logged_and_record_blocked (test_qc_original.RunTests.test_file_read_failure_is_logged_and_record_blocked) ... ok\ntest_manifest_error_logged_and_not_zero_record_success (test_qc_original.RunTests.test_manifest_error_logged_and_not_zero_record_success) ... ok\ntest_output_directory_not_overwritten (test_qc_original.RunTests.test_output_directory_not_overwritten) ... ok\ntest_pair_shape_mismatch_is_explicit (test_qc_original.RunTests.test_pair_shape_mismatch_is_explicit) ... ok\ntest_report_round_trip_with_gbk_default (test_text_encoding.EncodingTests.test_report_round_trip_with_gbk_default) ... ok\n\n----------------------------------------------------------------------\nRan 69 tests in 3.394s\n\nOK\n"
+}

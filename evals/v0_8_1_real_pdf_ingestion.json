@@ -1,0 +1,40 @@
+{
+  "scope": "local_real_document_full_ingestion_no_external_models",
+  "filename": "通信模型.pdf",
+  "sha256": "504a907da9ecd96a3aaa9b9d8d05d0253561f02eafd783edbf4a7f7ed60c6b76",
+  "bytes": 9022222,
+  "extraction": {
+    "attempts": [
+      {
+        "code": "PDF_COMPLEX_CONTENT",
+        "duration_ms": 5711.54706499965,
+        "engine": "pypdf",
+        "exception_type": "LimitReachedError",
+        "page": 3,
+        "status": "error"
+      },
+      {
+        "duration_ms": 424.7855429998708,
+        "engine": "pdfium",
+        "status": "ok"
+      }
+    ],
+    "characters": 121945,
+    "duration_ms": 6136.423053999806,
+    "engine": "pdfium",
+    "engine_version": "5.13.0",
+    "fallback_used": true,
+    "non_text_pages": [],
+    "schema_version": 1,
+    "status": "ok",
+    "text_pages": 16,
+    "total_pages": 16
+  },
+  "source_pages": 16,
+  "project_sources": 22,
+  "local_index_chunks": 96,
+  "wiki_drafts": 1,
+  "pdf_evidence_retrieved": true,
+  "external_llm_calls": 0,
+  "elapsed_seconds": 7.258495087000028
+}

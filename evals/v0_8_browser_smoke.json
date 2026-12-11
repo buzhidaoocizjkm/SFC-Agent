@@ -1,0 +1,12 @@
+{
+  "version": "0.8.0",
+  "scope": "actual_local_Chromium_synthetic_data_not_real_Qwen",
+  "desktop": true,
+  "mobile_width": 390,
+  "no_page_horizontal_overflow": true,
+  "chat_statistics": true,
+  "knowledge_only_in_settings": true,
+  "actual_file_upload_auto_index": true,
+  "wiki_created": true,
+  "external_llm_calls": 0
+}

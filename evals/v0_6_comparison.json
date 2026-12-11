@@ -1,0 +1,13 @@
+{
+  "scope": "matching_curated_offline_cases_not_production_quality",
+  "baseline_tests": 126,
+  "candidate_tests": 145,
+  "matched_cases": 8,
+  "regressed_case_ids": [],
+  "missing_or_changed_cases": [],
+  "baseline_hit_at_5": 1.0,
+  "candidate_hit_at_5": 1.0,
+  "baseline_local_p95_ms": 33.85158135022266,
+  "candidate_local_p95_ms": 31.994622399633954,
+  "gate_passed": true
+}

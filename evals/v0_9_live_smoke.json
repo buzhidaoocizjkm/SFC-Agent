@@ -1,0 +1,26 @@
+{
+  "version": "0.9.0",
+  "scope": "local_HTTP_and_Streamlit_AppTest_SDK_simulator_not_real_Qwen",
+  "navigation_pages": 2,
+  "settings_sections": 4,
+  "knowledge_only_in_settings": true,
+  "ui_exceptions": 0,
+  "json_widgets": 0,
+  "triple_context_selectors": 0,
+  "upload_controls_above_chat": true,
+  "automatic_current_run": true,
+  "actual_group_t_test": true,
+  "actual_score_correlation": true,
+  "statistics_zip": true,
+  "natural_export": true,
+  "prompt_parameter_edit_reflected_in_controls": true,
+  "human_confirm_worker_resume": true,
+  "knowledge_query": true,
+  "role_sdk_calls": 3,
+  "external_llm_calls": 0,
+  "not_verified": [
+    "native_Windows_folder_picker",
+    "real_Qwen_quality",
+    "production_load"
+  ]
+}

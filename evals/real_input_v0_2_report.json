@@ -1,0 +1,31 @@
+{
+  "scope": "one_uploaded_real_matrix_pair_technical_pipeline_with_explicit_directed_SC_declaration_not_scientific_validation",
+  "subject_list_count": 228,
+  "atlas_nodes": 400,
+  "networks": {
+    "Vis": 61,
+    "SomMot": 77,
+    "DorsAttn": 46,
+    "SalVentAttn": 47,
+    "Limbic": 26,
+    "Cont": 52,
+    "Default": 91
+  },
+  "sc_max_asymmetry": 0.25252523,
+  "undirected_sc_blocked": true,
+  "explicit_directed_inspection_passed": true,
+  "status": "completed",
+  "global": {
+    "accepted": true,
+    "coverage": 1.0,
+    "missing_reason": null,
+    "n_total_nodes": 400,
+    "n_valid_nodes": 400,
+    "value": 0.11379437441585455
+  },
+  "node_reference_max_error": 0.0,
+  "chat_task_context": true,
+  "report_saved": true,
+  "roi_identity_verified": false,
+  "full_228_subject_execution_tested": false
+}
