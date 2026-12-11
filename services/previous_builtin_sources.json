@@ -1,0 +1,27 @@
+[
+  [
+    "统计SFC与项目默认",
+    "本项目统计模型按原statistical.py进行SC=(SC+SC.T)/2均值对称化、去对角线、负FC置零。原脚本未归一化，SC阈值执行行已被注释。采用有符号Spearman，不能清除负SFC。节点原生值按网络归属和全脑有效节点取算术均值，忽略已解释的NaN，并输出有效数和覆盖率。新版适配器statistical-0.2.0，旧任务不会自动重算。",
+    "project-confirmed-policy:2026-12-08"
+  ],
+  [
+    "图谐波实际输出",
+    "上传的MyTuxieboCodeNew.m在第124行使用sqrt(rsq_low)，第137行保存rsq1。因此主输出是低频√R²，不是R²，也不是低频/高频比值。本版本尚未接入该MATLAB适配器。",
+    "uploaded:MyTuxieboCodeNew.m:124,137"
+  ],
+  [
+    "矩阵NaN和Inf排查",
+    "原始SC或FC出现NaN/Inf时报告数量和具体位置并阻断计算。整行NaN可能与ROI时序缺失或无方差有关，但只有矩阵不能确诊上游成因；应回查时序方差、有效帧数和ROI覆盖。禁止自动填零。",
+    "reviewed-qc-policy:0.4"
+  ],
+  [
+    "通信模型实现",
+    "当前上传通信代码整合34个通信特征，经标准化、PCA前三个主成分和OLS回归，保存样本内Ordinary R²。XYZ坐标必须与矩阵顺序一致。本版本尚未接入通信适配器。",
+    "uploaded:CommunicationModel.m:124,250-271"
+  ],
+  [
+    "通信模型实现",
+    "当前上传通信代码整合34个通信特征，经标准化、PCA前三个主成分和OLS回归，保存样本内Ordinary R²。XYZ坐标必须与矩阵顺序一致。Python已接入完整特征/PCA/OLS路径；必须单独上传真实XYZ，禁止将Schaefer RGB列当坐标。",
+    "uploaded:CommunicationModel.m:124,250-271"
+  ]
+]
