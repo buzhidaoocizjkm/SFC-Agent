@@ -1,0 +1,8 @@
+__pycache__
+*.pyc
+.venv*
+.data
+.local_keys.json
+runtime-data
+.git
+native/build

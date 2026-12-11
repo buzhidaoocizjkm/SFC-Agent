@@ -1,0 +1,100 @@
+{
+  "project_release": "0.1.0",
+  "date": "2026-12-08",
+  "basis": "directory_and_responsibility_migration_not_in_place_patch",
+  "original_demo_archive_sha256": "6ade87c225aa15f45ab2245018c9e4ba9f98a25bbbb92ff262947703981d5ecf",
+  "original_model_archive_sha256": "b5cb197dbfed6b792123b59720887cd263fdd2020fc9b703b1edd40a4d2d17f1",
+  "demo_files": [
+    {
+      "original_path": "AI大模型RAG与智能体开发_Agent项目/app.py",
+      "original_sha256": "a16e3011ce0a5712cee6c2d39f9867d64c4539c2ba9535647c12bf8462c9b33a",
+      "original_top_level_symbols": [],
+      "new_path": "app.py",
+      "migration": "responsibility_retained_implementation_rewritten"
+    },
+    {
+      "original_path": "AI大模型RAG与智能体开发_Agent项目/agent/react_agent.py",
+      "original_sha256": "43ef0ab723f608bf47ea95a348f882cd99b862c6dfa5b253a90e4cb3480de24d",
+      "original_top_level_symbols": [
+        "ReactAgent"
+      ],
+      "new_path": "agent/react_agent.py",
+      "migration": "responsibility_retained_implementation_rewritten"
+    },
+    {
+      "original_path": "AI大模型RAG与智能体开发_Agent项目/agent/tools/agent_tools.py",
+      "original_sha256": "d3148859f883bad54205f3cc38e5391ab0d1199ce75b259778d27e59ec219963",
+      "original_top_level_symbols": [
+        "rag_summarize",
+        "get_weather",
+        "get_user_location",
+        "get_user_id",
+        "get_current_month",
+        "generate_external_data",
+        "fetch_external_data",
+        "fill_context_for_report"
+      ],
+      "new_path": "agent/tools/agent_tools.py",
+      "migration": "responsibility_retained_implementation_rewritten"
+    },
+    {
+      "original_path": "AI大模型RAG与智能体开发_Agent项目/agent/tools/middleware.py",
+      "original_sha256": "386074b9435549814c3b0310b917aab9196ca9a6406bf887d11e89eb2f5ed41c",
+      "original_top_level_symbols": [
+        "monitor_tool",
+        "log_before_model",
+        "report_prompt_switch"
+      ],
+      "new_path": "agent/tools/middleware.py",
+      "migration": "responsibility_retained_implementation_rewritten"
+    },
+    {
+      "original_path": "AI大模型RAG与智能体开发_Agent项目/model/factory.py",
+      "original_sha256": "a702a1bd9b14a4370a1f33ad85bb2237978364aa5525e91b31cd1b4d580c8340",
+      "original_top_level_symbols": [
+        "BaseModelFactory",
+        "ChatModelFactory",
+        "EmbeddingsFactory"
+      ],
+      "new_path": "model/factory.py",
+      "migration": "responsibility_retained_implementation_rewritten"
+    },
+    {
+      "original_path": "AI大模型RAG与智能体开发_Agent项目/rag/vector_store.py",
+      "original_sha256": "70ea2bca4bacd02789fc8671703e7dd08b1e9e463ea649cf11e878d24d06be6d",
+      "original_top_level_symbols": [
+        "VectorStoreService"
+      ],
+      "new_path": "rag/vector_store.py",
+      "migration": "responsibility_retained_implementation_rewritten"
+    },
+    {
+      "original_path": "AI大模型RAG与智能体开发_Agent项目/utils/prompt_loader.py",
+      "original_sha256": "272b314cb56c9343592e1afb2968c36f9c59fb7a2236e57963a481919fa95df3",
+      "original_top_level_symbols": [
+        "load_system_prompts",
+        "load_rag_prompts",
+        "load_report_prompts"
+      ],
+      "new_path": "utils/prompt_loader.py",
+      "migration": "responsibility_retained_implementation_rewritten"
+    },
+    {
+      "original_path": "AI大模型RAG与智能体开发_Agent项目/utils/logger_handler.py",
+      "original_sha256": "68cf36450d9b0034c1cb6e1270b2ee5c1141cafde182f293570ba282b12ba104",
+      "original_top_level_symbols": [
+        "get_logger"
+      ],
+      "new_path": "storage/database.py:durable_events",
+      "migration": "responsibility_retained_implementation_rewritten"
+    }
+  ],
+  "direct_reuse": {
+    "original": "/workspace/scratch/41ba77f03fd8/deliverables/SFC_QC_Module/sfc_matrix_qc.py",
+    "new": "validators/matrix_qc.py",
+    "sha256": "017925c317004afc154dfde94f338336325a9ba1f74ea761ffc3986503d82f46",
+    "byte_identical": true
+  },
+  "current_release": "0.3.0",
+  "original_statistical_reference_sha256": "d7f50379f5cccc4ecbf20fbcd99d9b342084374b9afaa4f75026f0bf1bf786f7"
+}

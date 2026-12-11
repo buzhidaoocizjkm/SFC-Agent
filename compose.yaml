@@ -1,0 +1,43 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+    environment:
+      SFC_DATA_DIR: /data
+      SFC_MODEL_MODE: offline
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - sfc-data:/data
+  worker:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+    command: ["python", "-m", "workers.runner", "--data-dir", "/data"]
+    restart: unless-stopped
+    healthcheck:
+      disable: true
+    volumes:
+      - sfc-data:/data
+    depends_on:
+      api:
+        condition: service_healthy
+  ui:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+    command: ["python", "-m", "streamlit", "run", "app.py", "--server.address", "0.0.0.0", "--server.fileWatcherType", "none"]
+    environment:
+      SFC_API_URL: http://api:8000
+    restart: unless-stopped
+    healthcheck:
+      disable: true
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  sfc-data:

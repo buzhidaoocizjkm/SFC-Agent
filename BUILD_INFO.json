@@ -1,0 +1,64 @@
+{
+  "version": "1.1.0",
+  "release_date": "2026-12-10",
+  "basis": "SFC_Agent_Project_v1_0_2",
+  "agent_roles": [
+    "Planner",
+    "QC",
+    "Reviewer",
+    "Reporter"
+  ],
+  "models": {
+    "statistical": "statistical-0.2.0",
+    "graph_harmonic": "harmonic-1.0.0",
+    "multilayer": "two-layer-1.0.0",
+    "communication": "communication-1.0.0",
+    "biophysical": "fastdmf-native-1.0.0"
+  },
+  "native_core_sha256": "3677bb18aa10ada001f1bc10cc4b45e459b645f08c7343c23df2688b569b6ba7",
+  "native_build_shipped": false,
+  "deployment": "single_host_SQLite",
+  "verified_reports": [
+    "evals/v1_1_report.json",
+    "evals/v1_1_live_smoke.json",
+    "evals/v1_0_2_report.json",
+    "evals/v1_0_2_live_smoke.json",
+    "evals/v1_0_1_report.json",
+    "evals/v1_0_report.json",
+    "evals/v1_0_live_smoke.json",
+    "evals/v1_0_real_pipeline.json",
+    "evals/v1_0_real_pdf_retrieval.json"
+  ],
+  "not_verified": [
+    "real_Qwen_translation_quality",
+    "user_complete_real_cohort",
+    "Windows_folder_picker",
+    "native_Windows_compiler",
+    "Docker_runtime",
+    "production_load",
+    "MATLAB_bitwise_parity",
+    "v10_real_browser_binary_unavailable"
+  ],
+  "interface": "clean_view_navigation_local_widget_fragments_readable_bilingual_type",
+  "statistics": [
+    "descriptive",
+    "student_t",
+    "welch_t",
+    "paired_t",
+    "spearman",
+    "pearson",
+    "correlation_permutation",
+    "fdr_bh"
+  ],
+  "numerical_and_native_sources_changed": false,
+  "atlas_presets": [
+    "official_Schaefer400_7Networks_MNI_1mm_RAS",
+    "official_Schaefer400_7Networks_MNI_2mm_RAS"
+  ],
+  "knowledge_upload": "original_ingestion_and_local_index_independent_of_resumable_Chinese_translation",
+  "prompt_templates": 7,
+  "release": "v1.1.0",
+  "description": "Project knowledge into Agent, clean page lifecycle, simpler knowledge and project management",
+  "knowledge_agent_access": "current_sources_draft_and_published_wiki_typed_paged_read_with_receipts",
+  "project_management": "rename_reversible_delete_restore_owner_scoped"
+}
